@@ -26,21 +26,10 @@ Install the Python packages required by the scripts:
 pip install torch transformers datasets huggingface_hub openai pandas matplotlib scipy sentence-transformers scikit-learn evaluate bert-score
 ```
 
-If you prefer a `requirements.txt`, you can use:
+If you prefer to use `requirements.txt`, you can use:
 
-```txt
-torch
-transformers
-datasets
-huggingface_hub
-openai
-pandas
-matplotlib
-scipy
-sentence-transformers
-scikit-learn
-evaluate
-bert-score
+```bash
+pip install -r requirements.txt
 ```
 
 ### 3. Configure API access
@@ -198,19 +187,11 @@ Example:
 ```bash
 python TStatistixCalculation.py \
   --inp-file Final_Candidate.jsonl \
-  --n-words 3
+  --n-words 3 \
+  --model-dir ./gemma-3-4b-pt_WM_FT
 ```
-
-## File Overview
-
-- `CandidatePrepare.py`: selects candidate text instances for watermark construction.
-- `WatermarkDataset.py`: generates watermark samples and exports the watermarked dataset.
-- `ModelFineTune.py`: fine-tunes a base model on the watermarked dataset.
-- `ModelPreTrain.py`: pre-trains a model from scratch on the watermarked dataset.
-- `TStatistixCalculation.py`: computes the verification statistic for watermark detection.
 
 ## Notes
 
 - The scripts are written as standalone Python CLI programs.
 - Default argument values are already defined inside each file.
-- If you want to reproduce a specific configuration from the paper, pass the corresponding CLI arguments explicitly.
