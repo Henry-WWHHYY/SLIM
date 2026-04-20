@@ -111,7 +111,6 @@ def split_text_at_ratio(
     target_pos = min(max(1, target_pos), n - 1)  # clamp to valid range
 
     # search characters around split point
-    #candidates = ['.', ',', '縲・, '・・]
     candidates = ['.']
 
     best_pos = None
@@ -189,7 +188,6 @@ def GeneratedContendColletion(
     target:int = 100
 ):
     textlist=[]
-    #repeat=target//len(prefix_list)+1
     for prefix in prefix_list:
         for i in range(0,target):
             import torch
@@ -197,14 +195,10 @@ def GeneratedContendColletion(
             # Define the device, ensuring it's the same as the model's device
             device = model.device
             
-            # 1. Define your prompt
             prompt=prefix
             
-            # 2. Tokenize the prompt and move to the correct device
             inputs = tokenizer(prompt, return_tensors="pt").to(device)
             
-            # 3. Generate text using the fine-tuned model
-            #    Wrap in torch.no_grad() for faster inference and no gradient calculation
             with torch.no_grad():
                 outputs = model.generate(
                     **inputs,
@@ -216,16 +210,10 @@ def GeneratedContendColletion(
                     pad_token_id=tokenizer.eos_token_id
                 )
             
-            # 4. Decode the generated tokens back into a string
             generated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
             
-            # 5. Print the full generated text
-            #print("--- Prompt ---")
-            #print(prompt)
-            #print("\n--- Generated Continuation ---")
-            # This logic removes the original prompt from the output for a cleaner view
             continuation = generated_text[len(prompt):].strip()
-            #print(continuation)
+
             textlist.append(continuation)
     return textlist
 
