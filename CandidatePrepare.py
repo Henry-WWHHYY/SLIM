@@ -73,7 +73,7 @@ def main():
     torch.manual_seed(SEED)
 
     # ----------------------------
-    # 1) Load Selection model & tokenizer
+    # Load Selection model & tokenizer
     # ----------------------------
     MODEL_NAME = MODEL_NAME
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
@@ -89,7 +89,7 @@ def main():
     model.eval()
 
     # ----------------------------
-    # 2) Load dataset
+    # Load dataset
     # ----------------------------
     DS_NAME = DS_NAME
     raw = load_dataset(DS_NAME, split="train[:500000]")
@@ -153,7 +153,7 @@ def main():
     current_ds = current_ds.add_column("IDofDataset", IDofDataset)
 
     # ----------------------------
-    # 5) Save Candidate Sequence
+    # Save Candidate Sequence
     # ----------------------------
     if DynamicThreshold != 0:
         threshold = DynamicThreshold
