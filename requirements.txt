@@ -1,0 +1,12 @@
+torch
+transformers
+datasets
+huggingface_hub
+openai
+pandas
+matplotlib
+scipy
+sentence-transformers
+scikit-learn
+evaluate
+bert-score
