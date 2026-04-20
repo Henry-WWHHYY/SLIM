@@ -21,12 +21,14 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 INP_FILE = "Final_Candidate.jsonl"
 N_WORDS = 3
+MODEL_DIR = "./gemma-3-4b-pt_FT16BMNV4"
 
 
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--inp-file", default=INP_FILE)
     parser.add_argument("--n-words", type=int, default=N_WORDS)
+    parser.add_argument("--model-dir", default=MODEL_DIR)
     return parser.parse_args()
 
 
@@ -168,8 +170,6 @@ def trim_prefix_words(prefix: str, n_words: int = 3) -> str:
     return " ".join(trimmed_words)
     #return " ".join(trimmed_words) + " "
 
-
-MODEL_DIR = "./gemma-3-4b-pt_FT16BMNV4"
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
 
@@ -456,6 +456,7 @@ def main():
     args = parse_args()
     INP_FILE = args.inp_file
     N_WORDS = args.n_words
+    MODEL_DIR = args.model_dir
 
     # positives
     run_block(INP_FILE, 0, gt_label=1, tag="POS")
